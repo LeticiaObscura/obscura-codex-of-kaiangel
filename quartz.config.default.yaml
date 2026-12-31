@@ -13,6 +13,7 @@ configuration:
     - private
     - templates
     - .obsidian
+    - _Templates
   theme:
     fontOrigin: googleFonts
     cdnCaching: true
