@@ -1,14 +1,14 @@
 # yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
 configuration:
-  pageTitle: Quartz 5
+  pageTitle: Leticia Obscura
   pageTitleSuffix: ""
   enableSPA: true
   enablePopovers: true
   prefetch: viewport
   analytics:
     provider: plausible
-  locale: en-US
-  baseUrl: quartz.jzhao.xyz
+  locale: ru-RU
+  baseUrl: leticiaobscura.github.io/obscura-codex-of-kaiangel
   ignorePatterns:
     - private
     - templates
@@ -17,8 +17,8 @@ configuration:
     fontOrigin: googleFonts
     cdnCaching: true
     typography:
-      header: Schibsted Grotesk
-      body: Source Sans Pro
+      header: Cormorant Garamond
+      body: Lora
       code: IBM Plex Mono
     colors:
       lightMode:
@@ -32,15 +32,15 @@ configuration:
         highlight: rgba(143, 159, 169, 0.15)
         textHighlight: "#fff23688"
       darkMode:
-        light: "#161618"
-        lightgray: "#393639"
-        gray: "#7f7f7f"
-        darkgray: "#d4d4d4"
-        dark: "#ebebec"
-        secondary: "#7b97aa"
-        tertiary: "#84a59d"
-        highlight: rgba(143, 159, 169, 0.15)
-        textHighlight: "#b3aa0288"
+        light: "#100f15"
+        lightgray: "#211b29"
+        gray: "#51445e"
+        darkgray: "#c9becf"
+        dark: "#d5c5d0"
+        secondary: "#a99aaf"
+        tertiary: "#9b886d"
+        highlight: "rgba(169, 154, 175, 0.12)"
+        textHighlight: "rgba(169, 154, 175, 0.33)"
   links:
     markdownLinkResolution: shortest
   contentIndex:
@@ -73,7 +73,7 @@ plugins:
       enableCheckbox: true
     order: 40
   - source: "@quartz-community/table-of-contents"
-    enabled: true
+    enabled: false
     order: 50
     layout:
       position: right
@@ -131,7 +131,7 @@ plugins:
       position: left
       priority: 50
   - source: "@quartz-community/graph"
-    enabled: true
+    enabled: false
     layout:
       position: right
       priority: 10
