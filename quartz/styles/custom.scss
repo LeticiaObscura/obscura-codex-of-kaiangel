@@ -504,3 +504,9 @@ body {
     overflow-y: auto !important;
   }
 }
+
+// Скрываем авто-заголовок и метаданные на всех страницах (включая новые)
+.article-title,
+.content-meta {
+  display: none;
+}
