@@ -27,8 +27,11 @@ function isSessionNote(item: QuartzComponentProps["allFiles"][number]): boolean 
 }
 
 function isRealNote(item: QuartzComponentProps["allFiles"][number]): boolean {
-  const slug = simplifySlug(item.slug ?? ("index" as FullSlug)).toLowerCase()
-  if (EXCLUDED_SLUGS.has(slug) || slug.startsWith("tags/") || slug.endsWith("/index")) return false
+  const rawSlug = (item.slug ?? "index").toLowerCase()
+  const cleanSlug = simplifySlug(rawSlug as FullSlug).toLowerCase().replace(/\/+$/, "")
+
+  if (EXCLUDED_SLUGS.has(cleanSlug) || cleanSlug.startsWith("tags/")) return false
+  if (cleanSlug === "" || cleanSlug === "index" || cleanSlug.endsWith("/index")) return false
   if (item.frontmatter?.draft) return false
   return true
 }
