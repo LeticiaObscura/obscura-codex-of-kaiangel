@@ -11,7 +11,7 @@ aliases:
 
 ---
 <div class="codex-bg-portal codex-bg-portal--bleed">
-  <img class="codex-hero-logo" src="/static/codex-logo.png" alt="Leticia Obscura" />
+  <img class="codex-hero-logo" src="/obscura-codex-of-kaiangel/static/codex-logo.png" alt="Leticia Obscura" />
 </div>
 <div class="codex-portal-overlay"> <p>«Пространство поэтической готики, в которой даже тьма тоскует по свету».</p> </div> <div class="codex-medallions">
   <div class="codex-medallion">
