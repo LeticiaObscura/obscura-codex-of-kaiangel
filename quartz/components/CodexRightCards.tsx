@@ -28,7 +28,7 @@ function isSessionNote(item: QuartzComponentProps["allFiles"][number]): boolean 
 
 function isRealNote(item: QuartzComponentProps["allFiles"][number]): boolean {
   const slug = simplifySlug(item.slug ?? ("index" as FullSlug)).toLowerCase()
-  if (EXCLUDED_SLUGS.has(slug) || slug.startsWith("tags/")) return false
+  if (EXCLUDED_SLUGS.has(slug) || slug.startsWith("tags/") || slug.endsWith("/index")) return false
   if (item.frontmatter?.draft) return false
   return true
 }
