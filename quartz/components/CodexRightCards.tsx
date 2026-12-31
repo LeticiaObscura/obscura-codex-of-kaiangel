@@ -8,7 +8,7 @@ const STATUS_LABELS: Record<string, { label: string; hint: string }> = {
 }
 
 const SESSION_HINTS = ["сессии", "сессия", "sessions", "session", "отчёты", "отчеты"]
-const EXCLUDED_SLUGS = new Set(["404", "tags", "index"])
+const EXCLUDED_SLUGS = new Set(["404", "tags", "index", "действующие-лица"])
 
 function getDateValue(item: QuartzComponentProps["allFiles"][number]): number {
   return item.dates?.modified?.getTime() ?? item.dates?.published?.getTime() ?? 0
@@ -27,11 +27,31 @@ function isSessionNote(item: QuartzComponentProps["allFiles"][number]): boolean 
 }
 
 function isRealNote(item: QuartzComponentProps["allFiles"][number]): boolean {
-  const rawSlug = (item.slug ?? "index").toLowerCase()
-  const cleanSlug = simplifySlug(rawSlug as FullSlug).toLowerCase().replace(/\/+$/, "")
+  const rawSlug = String(item.slug ?? "index").toLowerCase().replace(/^\/+|\/+$/g, "")
+  const cleanSlug = simplifySlug(rawSlug as FullSlug)
+    .toLowerCase()
+    .replace(/^\/+|\/+$/g, "")
+
+  const rawPath = String(
+    (item as { filePath?: string; relativePath?: string }).filePath ??
+      (item as { filePath?: string; relativePath?: string }).relativePath ??
+      "",
+  ).toLowerCase()
 
   if (EXCLUDED_SLUGS.has(cleanSlug) || cleanSlug.startsWith("tags/")) return false
-  if (cleanSlug === "" || cleanSlug === "index" || cleanSlug.endsWith("/index")) return false
+  if (
+    cleanSlug === "" ||
+    cleanSlug === "index" ||
+    cleanSlug.endsWith("/index") ||
+    rawSlug === "index" ||
+    rawSlug.endsWith("/index")
+  ) {
+    return false
+  }
+
+  // Отсекаем индексные файлы любых папок (folder/index.md или folder/_index.md)
+  if (/(?:^|\/)_?index\.mdx?$/.test(rawPath)) return false
+
   if (item.frontmatter?.draft) return false
   return true
 }
